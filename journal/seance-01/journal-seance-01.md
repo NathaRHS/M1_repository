@@ -155,6 +155,6 @@ Un framework CSS permet de gagner du temps et de créer plus facilement des page
 - [ok] Pages validées sans erreur
 - [ok] Numéro ETU renseigné en tête de journal
 - [ok] Journal placé dans `journal/seance-01/` du dépôt public
-- [ok] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [ok] Captures dans `journal/seance-01/captures/` : liste et formulaire à 360, 768 et 1280 px ; détail à 360, 760 et 1200 px
 - [ok] Sources placées dans `seance-01/`, commits poussés
 - [ok] Tag `seance-01` créé et poussé
