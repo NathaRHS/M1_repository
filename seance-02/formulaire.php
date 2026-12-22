@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->commit();
 
                 
-                header('Location: liste.php');
+                header('Location: detail.php?id=' . $equipement_id);
                 exit;
             }
         } catch (PDOException $ex) {
