@@ -8,7 +8,7 @@
 | **Durée réelle** | environ 2 h 25 (17h31 à 19h57, d'après les commits) |
 | **Dépôt public** | https://github.com/NathaRHS/M1_repository |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | `4b2ebc9` (Partie 6 : défi A, thème sombre avec bouton de bascule) |
+| **Dernier commit** | `4b2ebc9` : dernier commit de code, Partie 6 : défi A, thème sombre avec bouton de bascule (le tag `seance-01` désigne l'état exact du rendu) |
 
 ---
 
