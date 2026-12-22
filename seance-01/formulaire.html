@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-bs-theme="dark">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,13 @@
                                 <a class="nav-link active" aria-current="page"
                                     href="formulaire.html">Nouveau prêt</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page"
+                                    href="formulaire.html">Détail</a>
+                            </li>
                         </ul>
+                        <button id="btn-theme" type="button"
+                            class="btn btn-outline-secondary">Thème</button>
                     </div>
                 </div>
             </nav>
@@ -89,5 +95,17 @@
 
         <script
             src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            const bouton = document.getElementById("btn-theme");
+            const html = document.documentElement;
+
+            bouton.addEventListener("click", function () {
+                if (html.getAttribute("data-bs-theme") === "dark") {
+                    html.setAttribute("data-bs-theme", "light");
+                } else {
+                    html.setAttribute("data-bs-theme", "dark");
+                }
+            });
+        </script>
     </body>
 </html>
