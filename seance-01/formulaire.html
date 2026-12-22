@@ -15,7 +15,8 @@
             <h1>Prêt de matériel</h1>
             <nav class="navbar navbar-expand-lg bg-body-tertiary">
                 <div class="container-fluid">
-                    <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+                    <a class="navbar-brand" href="index.html">Prêt de
+                        matériel</a>
                     <button class="navbar-toggler" type="button"
                         data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent"
@@ -44,28 +45,39 @@
             <h2>Nouveau prêt</h2>
             <form action="#" method="post">
 
-                <label for="emprunteur">Nom de l'emprunteur</label>
-                <input type="text" id="emprunteur" name="emprunteur" required>
+                <label for="emprunteur" class="form-label">Nom de
+                    l'emprunteur</label>
+                <input type="text" id="emprunteur" class="form-control"
+                    name="emprunteur" required>
 
-                <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" required>
+                <label for="email" class="form-label">E-mail </label>
+                <input type="email" id="email" class="form-control" name="email"
+                    required>
 
-                <label for="equipement">Équipement</label>
-                <select id="equipement" name="equipement">
+                <label for="equipement" class="form-label">Équipement</label>
+                <select id="equipement" class="form-select" name="equipement">
                     <option value="VP-001">Vidéoprojecteur</option>
                     <option value="PC-002">Ordinateur portable</option>
                     <option value="CA-003">Caméra</option>
                     <option value="MI-004">Microphone</option>
                 </select>
 
-                <label for="date_sortie">Date de sortie</label>
-                <input type="date" id="date_sortie" name="date_sortie" required>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label for="date_sortie" class="form-label">Date de sortie</label>
+                        <input type="date" id="date_sortie" class="form-control"
+                            name="date_sortie" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="date_retour" class="form-label">Retour prévu</label>
+                        <input type="date" id="date_retour" class="form-control"
+                            name="date_retour" required>
+                    </div>
+                </div>
 
-                <label for="date_retour">Retour prévu</label>
-                <input type="date" id="date_retour" name="date_retour" required>
-
-                <label for="remarques">Remarques</label>
-                <textarea id="remarques" name="remarques" rows="3"></textarea>
+                <label for="remarques" class="form-label">Remarques</label>
+                <textarea id="remarques" class="form-control" name="remarques"
+                    rows="3"></textarea>
 
                 <button type="submit">Enregistrer le prêt</button>
             </form>
