@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Numéro ETU** | |
+| **Numéro ETU** |3563 |
 | **Nom et prénom** | |
 | **Date** | |
 | **Durée réelle** | |
@@ -18,11 +18,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | là | ☐ |
+| Formulaire HTML | ☐ | ☐ | là | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | là | ☐ |
+| Grille Bootstrap | ☐ | là | ☐ | ☐ |
+| Tests responsive | ☐ | là | ☐ | ☐ |
 
 ---
 
@@ -43,11 +43,11 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : meta viewport est un balise pour renserigner les metadonnées concernant la taille de l'écran , on sépare thead et tbody du fait que thead c'est l'entete et tbody le corps.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : id correspond à l'id de la balise , il pourra être utilisé pour le css et le javascript il permet à la balise d'etre unique , et name permet de récupérer ce qu'il y a dans la balise   , c'est surtout name qui servira en partie 2
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
