@@ -13,16 +13,16 @@ if ($id > 0) {
     $equipement = $requete->fetch();
 }
 
-// Identifiant invalide ou équipement inexistant : code HTTP 404
+
 if ($equipement === false) {
     http_response_code(404);
 } else {
-    // Historique des prêts de cet équipement, le plus récent en premier
+    
     $requete = $pdo->prepare('SELECT * FROM prets WHERE equipement_id = :id ORDER BY date_sortie DESC, id DESC');
     $requete->execute([':id' => $id]);
     $prets = $requete->fetchAll();
 
-    // Couleur de la pastille selon l'état
+    
     if ($equipement['etat'] === 'Disponible') {
         $couleur = 'success';
     } elseif ($equipement['etat'] === 'Prêté') {
@@ -40,7 +40,7 @@ if ($equipement === false) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            href="https:
             rel="stylesheet">
         <link href="css/style.css" rel="stylesheet">
 
