@@ -13,10 +13,30 @@
     <body>
         <header>
             <h1>Prêt de matériel</h1>
-            <nav>
-                <a href="index.html">Accueil</a>
-                <a href="liste.html">Équipements</a>
-                <a href="formulaire.html">Nouveau prêt</a>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="index.html">Prêt de matériel</a>
+                    <button class="navbar-toggler" type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse"
+                        id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page"
+                                    href="liste.html">Équipements</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                    href="formulaire.html">Nouveau prêt</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
             </nav>
         </header>
 
@@ -34,8 +54,7 @@
                         <td><a href="detail.html">Voir</a></td>
                     </tr>
                     <tr>
-                        <td>PC-002</td><td>Ordinateur
-                            portable</td><td>Prêté</td>
+                        <td>PC-002</td><td>Ordinateur portable</td><td>Prêté</td>
                         <td><a href="detail.html">Voir</a></td>
                     </tr>
                     <tr>
