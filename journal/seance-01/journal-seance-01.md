@@ -3,12 +3,12 @@
 | | |
 |---|---|
 | **Numéro ETU** |3563 |
-| **Nom et prénom** | |
-| **Date** | |
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Nom et prénom** |RAHARISON Harena Nathanael Sylvano|
+| **Date** | 22/12/2026 |
+| **Durée réelle** | environ 1 h 25 pour l'instant (17h31 à 18h54, d'après les commits) |
+| **Dépôt public** | https://github.com/NathaRHS/M1_repository |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `642f039` (Partie 3 : pied de page discret, centré et séparé) |
 
 ---
 
@@ -32,9 +32,9 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
+| 17h31 à 17h57 (heures estimées d'après les commits) | 1 | Page `liste.html` complétée, 4 équipements (états Disponible, Prêté, En panne) | Valeur de `charset`, balise de navigation (`<nav>` et non `<div>`), validateur W3C hors ligne | Explication de l'IA, relecture du fichier, autre outil de vérification |
+| 17h31 à 17h57 (heures estimées d'après les commits) | 2 | Formulaire de prêt dans `formulaire.html`, attributs complétés, `<select>` aligné sur la liste | Références du `<select>` différentes de la liste | Alignement sur les références de `liste.html` |
+| 18h00 à 18h54 (heures estimées d'après les commits) | 3 | Navbar, conteneur et marges (`my-4`), tableau rayé avec pastilles, boutons « Voir », formulaire (`form-control`, `form-select`, dates en `col-md-6`), bouton principal, pied de page | Doc Bootstrap v6 au lieu de la 5.3 (navbar, bouton), `.btn` écrit avec un point, `row md` | Passage à la doc `/5.3/`, classes sans point, `row` avec des colonnes `col-md-6` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : c'est sous 992px que la navigation se replie , et c'est "navbar-expand-lg" qui commande , lg qui correspond au seuil de 992
 
 ---
 
@@ -61,22 +61,42 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : 1, niveau 1
 - **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
+- **Prompt envoyé** : « je ne sais que mettre après meta charset »
+- **Réponse retenue** (résumé) : l'attribut indique l'encodage du fichier, la valeur standard est UTF-8.
+- **Réponse rejetée ou modifiée**, avec la raison : aucune.
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : encodage affiché dans la barre d'état de VS Code.
 - **Apprentissage** (une phrase, avec vos mots) :
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : 1, niveau 1
 - **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
+- **Prompt envoyé** : relecture de `liste.html`, puis « c'est quoi cette balise » pour la navigation.
+- **Réponse retenue** : remplacer le `<div>` de navigation par `<nav>`, ajouter les équipements manquants.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : relecture du fichier, validateur W3C indisponible (hors ligne).
+- **Apprentissage** :
+
+### Échange n° 3
+
+- **Partie / niveau** : 1, niveau 1 (dépassement de la règle)
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : « pour moi change les trucs des trois autres équipements »
+- **Réponse retenue** : l'IA a écrit les trois lignes du tableau (PC-002, CA-003, MI-004). Écrit par l'IA à ma demande.
+- **Réponse rejetée ou modifiée** : aucune.
+- **Vérification effectuée** : relecture de `liste.html`.
+- **Apprentissage** :
+
+### Échange n° 4
+
+- **Partie / niveau** : 3, niveau 2
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : demandes de guidage sur la navbar, le conteneur et les marges, le tableau, le bouton « Voir », le formulaire, les dates, le bouton principal et le pied de page ; plusieurs fois « fais le toi ».
+- **Réponse retenue** : classes Bootstrap 5.3 (`navbar`, `container my-4`, `table-striped table-hover`, `badge text-bg-*`, `btn btn-outline-primary btn-sm`, `form-control`, `form-select`, `row` et `col-md-6`, `btn btn-primary`, `text-body-secondary text-center border-top py-3`). Une partie du code a été écrite par l'IA à ma demande.
+- **Réponse rejetée ou modifiée** : le code copié depuis la doc v6 a été rejeté car le projet utilise la 5.3.3.
+- **Vérification effectuée** : doc officielle 5.3 et rendu dans le navigateur.
 - **Apprentissage** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
@@ -87,7 +107,11 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Validateur W3C inaccessible | Service hors ligne après une intrusion signalée les 19 et 20/12/2026 | Relecture manuelle du HTML | Refaire la validation quand le service revient |
+| Navbar et bouton sans effet | Code copié depuis la doc Bootstrap v6 (`md:navbar-expand`, `drawer`, `btn-solid theme-primary`) alors que le projet charge la 5.3.3 | Reprise du code de la doc `/5.3/` | Vérifier `/5.3/` dans l'URL de la doc |
+| Bouton « Voir » sans style | Classe écrite `.btn` avec un point | `btn` sans point | En HTML on écrit la classe sans point, le point ne sert qu'en CSS |
+| Attributs collés (`"form-control"name=`) | Espace oublié entre deux attributs | Ajout de l'espace | Relire les balises, utiliser le formatage de VS Code |
+| Dates non côte à côte | `row md` avec les champs directement dans la ligne | `row` contenant deux `div col-md-6` | La `row` attend des colonnes, `md` ne s'utilise que dans `col-md-…` |
 
 ---
 
