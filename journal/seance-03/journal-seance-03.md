@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | là | ☐ |
-| Écrire une expression régulière simple | ☐ | là | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | là |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | là | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | là | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☑ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☑ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☑ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☑ | ☐ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☑ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
 
@@ -35,8 +35,8 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 |---|---|---|---|---|
 | 09:21 | 1 | séparation des fichiers | difficulté à se souvenir des noms précis de certaines fonctions | consultation doc |
 | 10:04 | 2 | construction d'un vrai routeur et de la logique derrière, uniformisation des requêtes et gestion des erreurs | la fonction `erreur` n'était construite nulle part | construction de la fonction |
-| | 3 | migration des pages vers des actions, des vues et un layout commun | l'éditeur signalait `$contenu` comme variable non définie dans `layout.php` | compris que `$contenu` est créée par `vue()` avec `ob_start`, donc l'alerte est sans danger |
-| | 4 | | | |
+| 11:08| 3 | migration des pages vers des actions, des vues et un layout commun | l'éditeur signalait `$contenu` comme variable non définie dans `layout.php` | compris que `$contenu` est créée par `vue()` avec `ob_start`, donc l'alerte est sans danger |
+| | 4 | pause déjeuner, reprise de la partie 4 à suivre | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,6 +56,7 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 
 > Réponse : L'opérateur ... transforme un tableau en arguments séparés : $action(...[3]) revient à écrire $action(3)
 > 404 signifie que la route appelée n'existe pas , 405 signifie que la route existe mais que la methode [POST ou GET] n'est pas accepté pour lla route
+> Les paramètres capturés par l'expression régulière sont des chaînes de texte (`"3"`). `intval` les convertit en entiers (`3`) dès le routeur : les actions reçoivent directement un `int $id`, et une valeur non numérique ne peut pas arriver jusqu'à la requête SQL.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -110,7 +111,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 2
 
 - **Partie / niveau** : 2
-- **Essai seul avant le prompt (durée, résultat)** :
+- **Essai seul avant le prompt (durée, résultat)** : 5min
 - **Prompt envoyé** : que signifie l'opérateur ...
 - **Réponse retenue (résumé)** : `...` transforme un tableau en arguments séparés : `$action(...[3])` revient à écrire `$action(3)`.
 - **Réponse rejetée ou modifiée, avec la raison** : aucune
@@ -120,7 +121,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 3
 
 - **Partie / niveau** : 3
-- **Essai seul avant le prompt (durée, résultat)** :
+- **Essai seul avant le prompt (durée, résultat)** : 5min
 - **Prompt envoyé** : undefined variable contenu
 - **Réponse retenue (résumé)** : `$contenu` est créée par `vue()` (`ob_start` puis `ob_get_clean`) avant d'inclure `layout.php` ; l'éditeur ne le voit pas, l'alerte est sans danger.
 - **Réponse rejetée ou modifiée, avec la raison** : aucune
