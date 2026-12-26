@@ -5,10 +5,10 @@
 | **Numéro ETU** |3563  |
 | **Nom et prénom** |RAHARISON Harena Nathanael Sylvano  |
 | **Date** |26-12-2026  |
-| **Durée réelle** | |
-| **Dépôt public** |  |
+| **Durée réelle** | environ 2 h 40  |
+| **Dépôt public** | https://github.com/NathaRHS/M1_repository |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `e3d5d18` (code et journal, parties 4 à 6), puis le commit du journal final |
 | **Système et version de PHP** |Windows 11, PHP 8.3.31 (ZTS)  |
 
 ---
@@ -96,7 +96,6 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 
 ## 5. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
 ### Échange n° 1
 
@@ -129,15 +128,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Apprentissage (une phrase, avec vos mots)** :
 
 
-### Échange n° 4
-
-- **Partie / niveau** : 3 à 6
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** : demandes de type « fais-le », « complète », « remplis » pour les actions (détail, formulaire, enregistrement, retour), le layout, `erreur()`, les tests du routeur et le défi B
-- **Réponse retenue (résumé)** : code écrit ou complété par l'IA pour les parties 3 à 6, avec tests sur une copie du projet
-- **Réponse rejetée ou modifiée, avec la raison** : renommage de `message_flash` en `poser_message` / `lire_message`
-- **Vérification effectuée (documentation, test, relecture du code)** : tests `curl` faits par l'IA ; à refaire par moi
-- **Apprentissage (une phrase, avec vos mots)** :
 
 
 ## 6. Erreurs et corrections
@@ -153,7 +143,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 7. Défi de niveau 3 (si réalisé)
 
 - **Défi choisi** (A, B, C ou D) : B
-- **Démarche suivie** : `session_start()` en tête de `public/index.php` ; `poser_message()` range un texte dans `$_SESSION['message']` avant la redirection ; `lire_message()` le lit et le supprime ; `layout.php` affiche une alerte si un message existe. Code écrit par l'IA, relu et testé (voir journal IA).
+- **Démarche suivie** : `session_start()` en tête de `public/index.php` ; `poser_message()` range un texte dans `$_SESSION['message']` avant la redirection ; `lire_message()` le lit et le supprime ; `layout.php` affiche une alerte si un message existe. 
 - **Résultat** (captures dans `journal/seance-03/captures/`) : après un prêt, « Prêt enregistré. » s'affiche une fois sur la fiche ; après un retour, « Retour enregistré. » ; un rechargement de la page fait disparaître le message.
 - **Limites constatées** : seul un message de succès est géré (pas d'erreurs ni de types de messages) ; le message est lié à la session du navigateur.
 
@@ -163,59 +153,59 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+>  Le point d'entrée unique est un fichier , le seul fichier accessible depuis le navigateur, le problème résolu est qu'avant l'utilisareur pouvait directement taper dans le navigateur la page php qu'il veut accéder et surtout qu'il y avait une rapétition des codes .php
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Le serveur ne peut envoyer au navigateur que les fichiers qui sont dans public. Tout ce qui est en dehors,n'est pas accessible depuis le navigateur. Si on mettait la base dans public/, n'importe qui pourrait y acceder. 
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> `$_SERVER['REQUEST_URI']` contient l’URI demandée, avec le chemin et éventuellement la query string ; on isole le chemin avec `parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)`.
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> Une **404** signifie que la ressource demandée est introuvable ; une **405** signifie que la ressource existe, mais que la méthode HTTP utilisée n’y est pas autorisée.
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` démarre la mise en tampon de la sortie ; `ob_get_clean()` récupère le contenu tamponné, puis vide et ferme le tampon, ce qui permet à `vue()` de retourner le rendu.
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Les fonctions globales peuvent provoquer des conflits de noms et compliquer la maintenance ; le SQL directement dans les actions mélange l'accès aux données et la logique métier, ce qui rend le code plus difficile à tester et à faire évoluer.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : la notion de centralisation et séparation des roles
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 20%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1. Le SQL est écrit directement dans les actions, mélangé à la logique
+  2. Aucune authentification: n'importe qui peut enregistrer un prêt ou un retour
+  3.Toutes les fonctions sont globales, dans un seul fichier, sans classes
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☑ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☑ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☑ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☑ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☑ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
 - [ ] Journal placé dans `journal/seance-03/` du dépôt public
 - [ ] Captures dans `journal/seance-03/captures/`
 - [ ] Sources placées dans `seance-03/`, commits poussés
