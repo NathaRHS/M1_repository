@@ -41,6 +41,18 @@ function rediriger(string $chemin): void
     exit;
 }
 
+function poser_message(string $message): void
+{
+    $_SESSION['message'] = $message;
+}
+
+function lire_message(): ?string
+{
+    $message = $_SESSION['message'] ?? null;
+    unset($_SESSION['message']);
+    return $message;
+}
+
 function classe_etat(string $etat): string
 {
     if ($etat === 'Disponible') {

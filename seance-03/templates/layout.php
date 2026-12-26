@@ -38,6 +38,9 @@
     </header>
 
     <main class="container my-4">
+        <?php if ($message = lire_message()): ?>
+            <div class="alert alert-success"><?= e($message) ?></div>
+        <?php endif; ?>
         <?= $contenu ?>
     </main>
 

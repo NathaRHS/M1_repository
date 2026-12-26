@@ -154,6 +154,7 @@ function action_enregistrer(): void
                 ]);
                 $pdo->commit();
 
+                poser_message('Prêt enregistré.');
                 rediriger('/equipements/' . $valeurs['equipement']);
             }
         } catch (PDOException $ex) {
@@ -199,5 +200,6 @@ function action_retour(int $id): void
         erreur(500, "Une erreur est survenue pendant l'enregistrement du retour.");
     }
 
+    poser_message('Retour enregistré.');
     rediriger('/equipements/' . $pret['equipement_id']);
 }
