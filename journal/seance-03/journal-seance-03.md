@@ -32,9 +32,9 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 ## 2. Journal des étapes
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|09:21|1|séparation des fichiers|difficulté à se souvenir des noms précis de certaines fonctions|consultation doc|
-| | 1 | | | |
-| | 2 | | | |
+|---|---|---|---|---|
+| 09:21 | 1 | séparation des fichiers | difficulté à se souvenir des noms précis de certaines fonctions | consultation doc |
+| 10:04 | 2 | construction d'un vrai routeur et de la logique derrière, uniformisation des requêtes et gestion des erreurs | la fonction `erreur` n'était construite nulle part | construction de la fonction |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -54,7 +54,8 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'opérateur ... transforme un tableau en arguments séparés : $action(...[3]) revient à écrire $action(3)
+> 404 signifie que la route appelée n'existe pas , 405 signifie que la route existe mais que la methode [POST ou GET] n'est pas accepté pour lla route
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -97,27 +98,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : 2
+- **Essai seul avant le prompt (durée, résultat)** : 10mn
+- **Prompt envoyé** : Rôle de Racine et Nom application
+- **Réponse retenue (résumé)** : RACINE est le chemin du dossier du projet à partir duquel on construit les autres chemins, et NOM_APPLICATION est le nom affiché de l'application, défini à un seul endroit.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : Au lieu de partit alors de "__DIR__" qui part ici de src , on part alors de seance-03.
 
-### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
----
 
 ## 6. Erreurs et corrections
 
