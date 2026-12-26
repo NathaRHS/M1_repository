@@ -35,7 +35,7 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 |---|---|---|---|---|
 | 09:21 | 1 | séparation des fichiers | difficulté à se souvenir des noms précis de certaines fonctions | consultation doc |
 | 10:04 | 2 | construction d'un vrai routeur et de la logique derrière, uniformisation des requêtes et gestion des erreurs | la fonction `erreur` n'était construite nulle part | construction de la fonction |
-| | 3 | | | |
+| | 3 | migration des pages vers des actions, des vues et un layout commun | l'éditeur signalait `$contenu` comme variable non définie dans `layout.php` | compris que `$contenu` est créée par `vue()` avec `ob_start`, donc l'alerte est sans danger |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -59,7 +59,8 @@ Code répété dans plusieurs pages , Logique SQL et HTML mélangé
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : un seul fichier PHP est accessible directement depuis le navigateur : `public/index.php`. Tous les autres (`src/`, `templates/`) sont appelés par lui.
+> Chaque ancienne page répétait l'ouverture de la connexion à la base, l'en-tête et le pied de page (`inc/header.php`, `inc/footer.php`), la lecture de `$_GET` / `$_POST` et les affichages d'erreur. Tout cela est maintenant écrit une seule fois : la connexion dans `db.php`, la mise en page dans `layout.php`, les erreurs dans `erreur()`.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -105,6 +106,26 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** : Au lieu de partit alors de "__DIR__" qui part ici de src , on part alors de seance-03.
+
+### Échange n° 2
+
+- **Partie / niveau** : 2
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : que signifie l'opérateur ...
+- **Réponse retenue (résumé)** : `...` transforme un tableau en arguments séparés : `$action(...[3])` revient à écrire `$action(3)`.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `router.php`, puis test de la route `/equipements/3` qui appelle bien `action_detail(3)`.
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 3
+
+- **Partie / niveau** : 3
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : undefined variable contenu
+- **Réponse retenue (résumé)** : `$contenu` est créée par `vue()` (`ob_start` puis `ob_get_clean`) avant d'inclure `layout.php` ; l'éditeur ne le voit pas, l'alerte est sans danger.
+- **Réponse rejetée ou modifiée, avec la raison** : aucune
+- **Vérification effectuée (documentation, test, relecture du code)** : page ouverte dans le navigateur, le contenu s'affiche bien dans le layout.
+- **Apprentissage (une phrase, avec vos mots)** :
 
 
 

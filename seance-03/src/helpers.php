@@ -11,10 +11,44 @@ function e(?string $texte): string
     return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-// PROVISOIRE (partie 2) : sera remplacée en partie 3 par la version qui affiche templates/erreur.php
 function erreur(int $code, string $message): void
 {
     http_response_code($code);
-    echo $code . ' : ' . $message;
+    vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
     exit;
+}
+
+
+function vue(string $gabarit, array $donnees, string $titre): void
+{
+    extract($donnees);                                     // transforme le tableau en variables
+
+    ob_start();                                             // met l'affichage de côté
+    require RACINE . '/templates/' . $gabarit . '.php';
+    $contenu = ob_get_clean();                                  // récupère ce qui a été mis de côté
+
+    require RACINE . '/templates/layout.php';
+}
+
+function url(string $chemin): string
+{
+    return '/' . ltrim($chemin, '/');
+}
+
+function rediriger(string $chemin): void
+{
+    header('Location: ' . url($chemin));
+    exit;
+}
+
+function classe_etat(string $etat): string
+{
+    if ($etat === 'Disponible') {
+        return 'success';
+    } elseif ($etat === 'Prêté') {
+        return 'warning';
+    } elseif ($etat === 'En panne') {
+        return 'danger';
+    }
+    return 'secondary';
 }
