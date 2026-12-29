@@ -99,6 +99,13 @@ class Pret
             return false;
         }
     }
+    public static function trouver(int $id): array|false
+    {
+        $stmt = Database::connexion()->prepare('SELECT * FROM prets WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch();
+    }
+
     public static function rendre(int $id): string
     {
         $pdo = Database::connexion();

@@ -19,6 +19,8 @@ class Controller
 
         require RACINE . '/app/Views/' . $gabarit . '.php';
         $contenu = ob_get_clean();
+
+        require RACINE . '/app/Views/layout.php';
     }
 
     public function rediriger(string $chemin): void

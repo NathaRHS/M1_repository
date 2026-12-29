@@ -5,7 +5,6 @@ namespace App\Controllers;
 use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
-use DomainException;
 use PDOException;
 
 class PretController extends Controller
@@ -64,17 +63,25 @@ class PretController extends Controller
 
     public function retour(int $id): void
     {
-        try {
-            $equipementId = Pret::rendre($id);
-        } catch (DomainException $exception) {
-            $this->erreur($exception->getCode(), $exception->getMessage());
+        $pret = Pret::trouver($id);
+        if ($pret === false) {
+            $this->erreur(404, 'Prêt introuvable.');
             return;
+        }
+
+        try {
+            $resultat = Pret::rendre($id);
         } catch (PDOException $exception) {
             $this->erreur(500, "Une erreur est survenue pendant l'enregistrement du retour.");
             return;
         }
 
+        if ($resultat === 'deja_rendu') {
+            $this->erreur(409, 'Ce prêt a déjà été rendu.');
+            return;
+        }
+
         poser_message('Retour enregistré.');
-        $this->rediriger('/equipements/' . $equipementId);
+        $this->rediriger('/equipements/' . $pret['equipement_id']);
     }
 }

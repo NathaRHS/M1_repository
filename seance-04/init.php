@@ -1,12 +1,15 @@
 <?php
-require __DIR__ . '/src/db.php';
+require __DIR__ . '/config/config.php';
+require RACINE . '/app/autoload.php';
+
+use App\Core\Database;
 
 if (!is_dir(dirname(DB_FILE))) {
     mkdir(dirname(DB_FILE), 0777, true);
 }
 
-$pdo = connecter();
-$pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
+$pdo = Database::connexion();
+$pdo->exec(file_get_contents(RACINE . '/schema.sql'));
 
 $nb = $pdo->query('SELECT COUNT(*) FROM equipements')->fetchColumn();
 echo "Base créée : $nb équipements\n";
