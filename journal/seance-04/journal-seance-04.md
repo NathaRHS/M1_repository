@@ -34,7 +34,7 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 |22:10| 1 |	J’ai créé la classe Database pour réutiliser la connexion SQLite et complété les méthodes du modèle Equipement.| | |
-| | 2 | | | |
+|22:31| 2 |’ai complété le chargeur automatique et vérifié que `Equipement::tous()` affiche les 4 équipements triés par référence. | Après le déplacement de `config.php`, `src/db.php` cherchait encore le fichier dans `src/`.|J’ai corrigé le chemin, puis lancé `php init.php` et `php essai.php`.|
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -50,7 +50,9 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle le chargeur lorsqu’il rencontre une classe qui n’a pas encore été chargée.
+> Si le fichier porte un autre nom, le chargeur ne le trouve pas au chemin attendu. PHP ne peut alors pas utiliser la classe et affiche une erreur « Class not found ».
+
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -92,27 +94,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** :2
+- **Essai seul avant le prompt (durée, résultat)** : 5min
+- **Prompt envoyé** :pourquoi Router est il introuvable dans index.php
+- **Réponse retenue (résumé)** : de créer un objet de la classe App\Core\Router avec new Router(...). Le chargeur trouve bien le fichier app/Core/Router.php, mais ce fichier déclare seulement la fonction repartir() de la séance 3. PHP affiche donc « Class not found »
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** :c'est dans la partie 3 que cela est traité
+- **Apprentissage (une phrase, avec vos mots)** : relire le code et bien relir le journal
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
----
 
 ## 6. Erreurs et corrections
 
@@ -120,7 +109,7 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+|Undefined type 'App\Core\Router'. | Namespace non déclarée|Déclaration du Namespace dans la partie 3 |Déclarer au préalable le namespace |
 
 ---
 
