@@ -101,6 +101,12 @@ $retourAvant['date_sortie'] = '2026-12-10';
 $retourAvant['date_retour'] = '2026-12-01';
 $resultats[] = verifier(Pret::valider($retourAvant) !== [], 'Retour antérieur à la sortie refusé');
 
+$retards = Pret::enRetard();
+$resultats[] = verifier(
+    count($retards) === 1 && $retards[0]['emprunteur'] === 'Hery' && $retards[0]['reference'] === 'PC-014',
+    'enRetard() ne renvoie que le prêt non rendu dont la date prévue est dépassée'
+);
+
 $enregistre = Pret::enregistrer($valeurs);
 $resultats[] = verifier(
     $enregistre && (Equipement::trouver(3)['etat'] ?? null) === 'Prêté',

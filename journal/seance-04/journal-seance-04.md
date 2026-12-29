@@ -5,11 +5,11 @@
 | **Numéro ETU** |3563|
 | **Nom et prénom** |RAHARISON Harena Nathanael Sylvano|
 | **Date** |29-12-2026|
-| **Durée réelle** | |
-| **Dépôt public** |  |
+| **Durée réelle** | environ 2 h 20 (de 22:10 à 00:30, d'après le journal et l'historique des commits) |
+| **Dépôt public** | https://github.com/NathaRHS/M1_repository |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
-| **Système et version de PHP** |  |
+| **Dernier commit** | `5ecd582` (partie 5), puis le commit de la partie 6 et du journal final |
+| **Système et version de PHP** | Windows 11, PHP 8.3.31 (ZTS) |
 
 ---
 
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | là | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | là | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | là |
-| Écrire un test automatisé simple | ☐ | là | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | là | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☑ | ☐ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☑ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☑ |
+| Écrire un test automatisé simple | ☐ | ☑ | ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☑ | ☐ |
 
 Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit traiter.
 
@@ -38,7 +38,7 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 |23:27| 3 | J’ai transformé le routeur en classe, créé les contrôleurs et complété le modèle Pret. | La vue d’accueil attendait une liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre. | J’ai converti le tableau dans AccueilController::index() avant de le transmettre à la vue. J’ai aussi vérifié l’enregistrement et le retour d’un prêt avec SQLite en mémoire. |
 |23:49| 4 | J’ai chargé schema.sql dans une base SQLite temporaire et testé les modèles Equipement et Pret. | Windows refusait de supprimer le fichier temporaire, car la connexion PDO était encore ouverte. | J’ai fermé la connexion avec Database::deconnexion() avant de supprimer le fichier. Le script s’exécute désormais sans cet avertissement. |
 |00:02| 5 | règle des 14 jours dans `Pret::valider()` ; audit des dépendances avec `grep` | ne connaissais pas la méthode `DateTime` qui calcule l'écart entre deux dates (essais avec `self::dateValide`, puis `between`) ; l'ancienne règle des dates avait été remplacée au lieu d'être complétée | méthode `diff()` trouvée avec l'aide de l'IA , première essai avec between()  ; ancienne règle remise à côté de la nouvelle, et deux tests ajoutés (15 jours refusé, retour antérieur refusé) |
-| | 6 | | | |
+| | 6 | défi B : page `/prets/retards` (modèle, route, contrôleur, vue, test) | | |
 
 ### Questions posées par le TP
 
@@ -125,6 +125,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : J’ai relancé `php tests/modeles.php` deux fois. L’avertissement ne s’est plus affiché.
 - **Apprentissage (une phrase, avec vos mots)** : Je dois fermer la connexion PDO avant de supprimer le fichier de la base SQLite temporaire.
 
+
 ## 6. Erreurs et corrections
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
@@ -137,10 +138,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-04/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B, prêts en retard
+- **Démarche suivie** : `Pret::enRetard()` (requête préparée : prêts avec `date_retour_effective IS NULL` et `date_retour_prevue` antérieure à aujourd'hui, avec la référence et la désignation de l'équipement), route `GET /prets/retards`, méthode `PretController::retards()` qui appelle le modèle puis la vue `app/Views/retards.php`
+- **Résultat** (captures dans `journal/seance-04/captures/`) : `GET /prets/retards` répond 200 et affiche le prêt de Hery (PC-014) ; une fois le prêt rendu, la page affiche « Aucun prêt en retard. » ; `php tests/modeles.php` : 14 vérifications réussies ; les 3 `grep` d'audit restent vides.
+- **Limites constatées** : pas de lien vers cette page dans le menu, pas de nombre de jours de retard affiché, pas de possibilité de rendre le prêt directement depuis la liste.
 
 ---
 
@@ -148,60 +149,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Le modèle gère les données, la vue les affiche et le contrôleur traite les demandes de l’utilisateur.  
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+>  Seul le modèle accède à la base de données, et la vue reçoit du contrôleur les données à afficher.
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique utilise le namespace et le nom d’une classe pour trouver et inclure son fichier lorsque PHP en a besoin. 
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Tester un modèle sans navigateur permet de vérifier directement l’accès aux données et les règles de gestion. 
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+>  Une méthode statique s’appelle sur la classe, comme `Equipement::tous()`, tandis qu’une méthode d’instance s’appelle sur un objet, comme `$requete->chemin()`.
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> Ce MVC fait maison ne gère pas l’authentification et oblige à maintenir le routeur à la main.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Le rôle de chaque partie du MVC, surtout la validation des prêts dans le modèle.
+- **Une notion encore floue** : Le moment où PHP exécute la fonction de nettoyage à la fin d’un script.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : L’appel à `register_shutdown_function()` dans [`tests/modeles.php`, ligne 12](../../seance-04/tests/modeles.php#L12).
+- **Part du travail assistée par l'IA** (estimation en %) : 15 %
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. Le routage des requêtes vers les contrôleurs.
+  2. La lecture des paramètres de l’URL et des champs des formulaires.
+  3. Le rendu des vues HTML avec un gabarit commun.
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☑ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☑ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☑ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☑ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☑ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [OK] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [OK] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [OK] Numéro ETU renseigné en tête de journal
+- [OK] Journal placé dans `journal/seance-04/` du dépôt public
+- [OK] Captures dans `journal/seance-04/captures/`
+- [OK] Sources placées dans `seance-04/`, commits poussés
+- [OK] Tag `seance-04` créé et poussé
