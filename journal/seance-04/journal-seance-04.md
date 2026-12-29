@@ -35,7 +35,7 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 |---|---|---|---|---|
 |22:10| 1 |	J’ai créé la classe Database pour réutiliser la connexion SQLite et complété les méthodes du modèle Equipement.| | |
 |22:31| 2 |’ai complété le chargeur automatique et vérifié que `Equipement::tous()` affiche les 4 équipements triés par référence. | Après le déplacement de `config.php`, `src/db.php` cherchait encore le fichier dans `src/`.|J’ai corrigé le chemin, puis lancé `php init.php` et `php essai.php`.|
-| | 3 | | | |
+|23:27| 3 |	J’ai transformé le routeur en classe, créé les contrôleurs et complété le modèle Pret. |routeur en classe, créé les contrôleurs et complété le modèle Pret.	La vue d’accueil attendait une liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre. |liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre.	J’ai converti le tableau dans AccueilController::index() avant de le transmettre à la vue. J’ai aussi vérifié l’enregistrement et le retour d’un prêt avec SQLite en mémoire. |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -56,7 +56,8 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : Le routeur doit pouvoir l’appeler depuis l’extérieur de la classe Controller pour afficher une erreur 404 si aucune route ne correspond au chemin, ou 405 si le chemin existe mais que la méthode HTTP est refusée.
+>Pret::valider() rassemble les règles du prêt au même endroit. On peut les réutiliser et les tester sans navigateur.
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
@@ -102,6 +103,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :c'est dans la partie 3 que cela est traité
 - **Apprentissage (une phrase, avec vos mots)** : relire le code et bien relir le journal
 
+
+### Échange n° 2
+
+- **Partie / niveau** — Partie 3, niveau 2 (semi-guidé).
+- **Essai seul avant le prompt (durée, résultat)** — Je cherchais à comprendre comment les données du contrôleur deviennent des variables dans la vue.
+- **Prompt envoyé** — À quoi sert `extract($donnees, EXTR_SKIP)` ? Est-ce qu’on peut l’utiliser dans ce TP ?
+- **Réponse retenue (résumé)** — `extract()` transforme les clés d’un tableau en variables. Par exemple, la clé `message` devient `$message` dans la vue. `EXTR_SKIP` permet de préserver les variables qui existent déjà.
+- **Réponse rejetée ou modifiée, avec la raison** — J’ai utilisé `extract($donnees)` dans ma méthode `vue()`, comme dans la fonction `vue()` de la séance 3.
+- **Vérification effectuée** — En relisant le code, j’ai retrouvé `extract($donnees)` dans `src/helpers.php`. La vue `erreur.php` utilise bien `$code` et `$message`, qui correspondent aux clés du tableau transmis par le contrôleur.
+- **Apprentissage** — Je comprends pourquoi les clés du tableau doivent correspondre aux noms des variables utilisées dans le gabarit.
 
 ## 6. Erreurs et corrections
 

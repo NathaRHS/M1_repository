@@ -1,25 +1,47 @@
 <?php
-function repartir(string $methode, string $chemin, array $routes): void
+
+namespace App\Core;
+
+class Router
 {
-    $chemin_connu = false;
-
-    foreach ($routes as [$methode_route, $motif, $action]) {
-        if (preg_match($motif, $chemin, $trouve) !== 1) {
-            continue;
-        }
-        $chemin_connu = true;
-
-        if ($methode_route !== $methode) {
-            continue;
-        }
-
-        array_shift($trouve);
-        $action(...array_map('intval', $trouve));
-        return;
+    public function __construct(private array $routes)
+    {
     }
 
-    if ($chemin_connu) {
-        erreur(405, 'Méthode non autorisée pour cette adresse.');
+    public function repartir(Request $requete): void
+    {
+        $methode = $requete->methode();
+        $chemin = $requete->chemin();
+        $cheminConnu = false;
+
+        foreach ($this->routes as [$methodeRoute, $motif, $action]) {
+            if (preg_match($motif, $chemin, $trouve) !== 1) {
+                continue;
+            }
+
+            $cheminConnu = true;
+
+            if ($methodeRoute !== $methode) {
+                continue;
+            }
+
+            [$classe, $nomMethode] = $action;
+            $controleur = new $classe($requete);
+
+            array_shift($trouve);
+            $parametres = array_map('intval', $trouve);
+
+            $controleur->$nomMethode(...$parametres);
+            return;
+        }
+
+        $controleur = new Controller($requete);
+
+        if ($cheminConnu) {
+            $controleur->erreur(405, 'Méthode non autorisée pour cette adresse.');
+            return;
+        }
+
+        $controleur->erreur(404, 'Page introuvable.');
     }
-    erreur(404, 'Page introuvable.');
 }
