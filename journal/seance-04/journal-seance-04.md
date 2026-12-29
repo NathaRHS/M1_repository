@@ -36,7 +36,7 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 |22:10| 1 |	J’ai créé la classe Database pour réutiliser la connexion SQLite et complété les méthodes du modèle Equipement.| | |
 |22:31| 2 |’ai complété le chargeur automatique et vérifié que `Equipement::tous()` affiche les 4 équipements triés par référence. | Après le déplacement de `config.php`, `src/db.php` cherchait encore le fichier dans `src/`.|J’ai corrigé le chemin, puis lancé `php init.php` et `php essai.php`.|
 |23:27| 3 |	J’ai transformé le routeur en classe, créé les contrôleurs et complété le modèle Pret. |routeur en classe, créé les contrôleurs et complété le modèle Pret.	La vue d’accueil attendait une liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre. |liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre.	J’ai converti le tableau dans AccueilController::index() avant de le transmettre à la vue. J’ai aussi vérifié l’enregistrement et le retour d’un prêt avec SQLite en mémoire. |
-| | 4 | | | |
+|23:46| 4 |	J’ai chargé schema.sql dans une base SQLite temporaire et testé les modèles Equipement et Pret.| schema.sql dans une base SQLite temporaire et testé les modèles Equipement et Pret.	Windows refusait de supprimer le fichier temporaire, car la connexion PDO était encore ouverte.|J’ai fermé la connexion avec Database::deconnexion() avant de supprimer le fichier. Le script s’exécute désormais sans cet avertissement.|
 | | 5 | | | |
 | | 6 | | | |
 
@@ -61,7 +61,7 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : Le script tests/modeles.php appelle directement les modèles Equipement et Pret. Il vérifie leurs résultats et les changements dans la base de test. Comme il n’envoie aucune requête HTTP, il ne vérifie pas le routage, les contrôleurs ni l’affichage des vues. Pour vérifier ces éléments, je peux lancer le serveur et utiliser le navigateur
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -113,6 +113,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** — J’ai utilisé `extract($donnees)` dans ma méthode `vue()`, comme dans la fonction `vue()` de la séance 3.
 - **Vérification effectuée** — En relisant le code, j’ai retrouvé `extract($donnees)` dans `src/helpers.php`. La vue `erreur.php` utilise bien `$code` et `$message`, qui correspondent aux clés du tableau transmis par le contrôleur.
 - **Apprentissage** — Je comprends pourquoi les clés du tableau doivent correspondre aux noms des variables utilisées dans le gabarit.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 4, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J’ai lancé `php tests/modeles.php` et PHP a signalé une erreur en essayant de supprimer le fichier temporaire.
+- **Prompt envoyé** : J’ai envoyé la sortie du terminal qui affichait `unlink(): Resource temporarily unavailable` à la ligne 9 de `tests/modeles.php`.
+- **Réponse retenue (résumé)** : Sous Windows, le fichier SQLite reste verrouillé tant que la connexion PDO est ouverte. Il faut appeler `Database::deconnexion()` avant `unlink()`.
+- **Réponse rejetée ou modifiée, avec la raison** : Aucune.
+- **Vérification effectuée (documentation, test, relecture du code)** : J’ai relancé `php tests/modeles.php` deux fois. L’avertissement ne s’est plus affiché.
+- **Apprentissage (une phrase, avec vos mots)** : Je dois fermer la connexion PDO avant de supprimer le fichier de la base SQLite temporaire.
 
 ## 6. Erreurs et corrections
 
