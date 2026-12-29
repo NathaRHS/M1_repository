@@ -52,6 +52,14 @@ class Pret
             $erreurs[] = 'Le retour prévu ne peut pas être antérieur à la date de sortie.';
         }
 
+        if (self::dateValide($valeurs['date_sortie']) && self::dateValide($valeurs['date_retour'])) {
+            $sortie = new DateTime($valeurs['date_sortie']);
+            $retour = new DateTime($valeurs['date_retour']);
+
+            if ($sortie->diff($retour)->days > 14) {
+                $erreurs[] = 'Un prêt ne peut pas dépasser 14 jours.';
+            }
+        }
 
         if (Equipement::trouver($valeurs['equipement']) === false) {
             $erreurs[] = "Cet équipement n'existe pas.";

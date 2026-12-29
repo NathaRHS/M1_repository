@@ -87,6 +87,20 @@ $resultats[] = verifier(
     'Équipement déjà prêté refusé'
 );
 
+$quatorzeJours = $valeurs;
+$quatorzeJours['date_sortie'] = '2026-12-01';
+$quatorzeJours['date_retour'] = '2026-12-15';
+$resultats[] = verifier(Pret::valider($quatorzeJours) === [], 'Prêt de 14 jours accepté');
+
+$quinzeJours = $quatorzeJours;
+$quinzeJours['date_retour'] = '2026-12-16';
+$resultats[] = verifier(Pret::valider($quinzeJours) !== [], 'Prêt de 15 jours refusé');
+
+$retourAvant = $valeurs;
+$retourAvant['date_sortie'] = '2026-12-10';
+$retourAvant['date_retour'] = '2026-12-01';
+$resultats[] = verifier(Pret::valider($retourAvant) !== [], 'Retour antérieur à la sortie refusé');
+
 $enregistre = Pret::enregistrer($valeurs);
 $resultats[] = verifier(
     $enregistre && (Equipement::trouver(3)['etat'] ?? null) === 'Prêté',

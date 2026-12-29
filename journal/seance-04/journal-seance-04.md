@@ -33,11 +33,11 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-|22:10| 1 |	J’ai créé la classe Database pour réutiliser la connexion SQLite et complété les méthodes du modèle Equipement.| | |
-|22:31| 2 |’ai complété le chargeur automatique et vérifié que `Equipement::tous()` affiche les 4 équipements triés par référence. | Après le déplacement de `config.php`, `src/db.php` cherchait encore le fichier dans `src/`.|J’ai corrigé le chemin, puis lancé `php init.php` et `php essai.php`.|
-|23:27| 3 |	J’ai transformé le routeur en classe, créé les contrôleurs et complété le modèle Pret. |routeur en classe, créé les contrôleurs et complété le modèle Pret.	La vue d’accueil attendait une liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre. |liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre.	J’ai converti le tableau dans AccueilController::index() avant de le transmettre à la vue. J’ai aussi vérifié l’enregistrement et le retour d’un prêt avec SQLite en mémoire. |
-|23:49| 4 |	J’ai chargé schema.sql dans une base SQLite temporaire et testé les modèles Equipement et Pret.| schema.sql dans une base SQLite temporaire et testé les modèles Equipement et Pret.	Windows refusait de supprimer le fichier temporaire, car la connexion PDO était encore ouverte.|J’ai fermé la connexion avec Database::deconnexion() avant de supprimer le fichier. Le script s’exécute désormais sans cet avertissement.|
-| | 5 | | | |
+|22:10| 1 | J’ai créé la classe Database pour réutiliser la connexion SQLite et complété les méthodes du modèle Equipement.| | |
+|22:31| 2 | J’ai complété le chargeur automatique et vérifié que `Equipement::tous()` affiche les 4 équipements triés par référence. | Après le déplacement de `config.php`, `src/db.php` cherchait encore le fichier dans `src/`.|J’ai corrigé le chemin, puis lancé `php init.php` et `php essai.php`.|
+|23:27| 3 | J’ai transformé le routeur en classe, créé les contrôleurs et complété le modèle Pret. | La vue d’accueil attendait une liste de lignes avec etat et nombre, alors que Equipement::decompte() renvoyait un tableau état => nombre. | J’ai converti le tableau dans AccueilController::index() avant de le transmettre à la vue. J’ai aussi vérifié l’enregistrement et le retour d’un prêt avec SQLite en mémoire. |
+|23:49| 4 | J’ai chargé schema.sql dans une base SQLite temporaire et testé les modèles Equipement et Pret. | Windows refusait de supprimer le fichier temporaire, car la connexion PDO était encore ouverte. | J’ai fermé la connexion avec Database::deconnexion() avant de supprimer le fichier. Le script s’exécute désormais sans cet avertissement. |
+|00:02| 5 | règle des 14 jours dans `Pret::valider()` ; audit des dépendances avec `grep` | ne connaissais pas la méthode `DateTime` qui calcule l'écart entre deux dates (essais avec `self::dateValide`, puis `between`) ; l'ancienne règle des dates avait été remplacée au lieu d'être complétée | méthode `diff()` trouvée avec l'aide de l'IA , première essai avec between()  ; ancienne règle remise à côté de la nouvelle, et deux tests ajoutés (15 jours refusé, retour antérieur refusé) |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -65,7 +65,8 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : la règle des 14 jours a demandé de modifier un seul fichier : `app/Models/Pret.php` (méthode `valider()`). Les contrôleurs, les vues et les routes n'ont pas changé.
+> En séance 2, la validation était dans `formulaire.php`, donc le nombre de fichiers aurait été à peu près le même. Mais la règle aurait été mélangée avec le HTML, le SQL et la lecture de `$_POST`, impossible à tester sans navigateur, et à recopier si une autre page enregistrait un prêt. Maintenant elle est écrite une seule fois, dans le modèle, et testable dans `tests/modeles.php`.
 
 ---
 
@@ -73,19 +74,19 @@ Le SQL dans les actions sera déplacé dans les modèles Equipement et Pret. Les
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Nombre de vérifications écrites et nombre réussies | 13 écrites, 13 réussies (13 « OK », 0 « ÉCHEC », code de sortie 0) | Oui : au moins 8 demandées |
+| `grep -rn "Database" app/Controllers app/Views` | aucune ligne affichée | Oui : aucun contrôleur ni vue n'appelle `Database` |
+| `grep -rnE "echo|<html|<div" app/Models` | aucune ligne affichée | Oui : aucun HTML ni affichage dans les modèles |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | aucune ligne affichée | Oui : les modèles et les vues ne lisent pas la requête |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | `/`, `/equipements`, `/equipements/1`, `/prets/nouveau` : 200 ; `/equipements/999`, `/equipements/abc`, `/index.php` : 404 ; `POST /equipements`, `GET /prets/3/retour` : 405 ; `POST /prets/nouveau` valide et `POST /prets/3/retour` : 302 ; 2e retour : 409 ; prêt 999 : 404 | Oui : mêmes adresses et mêmes codes qu'à la séance 3 |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : un prêt dont la date de retour prévue dépasse la date de sortie de plus de 14 jours est refusé (`DateTime::diff()`). Un seul fichier modifié : `app/Models/Pret.php` (méthode `valider()`).
+- **Même modification dans la séance 2 : fichiers concernés** : `formulaire.php`, qui contenait la validation. Le nombre de fichiers aurait été le même, mais la règle aurait été mélangée au HTML, au SQL et à `$_POST`, et à recopier dans toute autre page qui enregistre un prêt.
+- **Conclusion sur la séparation des responsabilités** : une règle de gestion a une seule place, le modèle. Elle est écrite une fois, les contrôleurs et les vues n'ont pas à changer, et elle peut être testée sans navigateur avec `tests/modeles.php`.
 
 ---
 
